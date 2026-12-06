@@ -11,7 +11,7 @@ namespace ImmersiveOpening
     {
         public static bool Prefix(ScenPart_GameStartDialog __instance)
         {
-            if (Find.GameInitData.startedFromEntry)
+            if (Find.GameInitData.startedFromEntry || ImmersiveOpeningMod.settings.playInQuicktests && Prefs.DevMode)
             {
                 Root_OnGUI_Patch.Patch();
                 Find.WindowStack.Notify_GameStartDialogOpened();

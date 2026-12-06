@@ -14,7 +14,7 @@ namespace ImmersiveOpening
         {
             settings = GetSettings<ImmersiveOpeningSettings>();
             harmony = new Harmony(HarmonyId);
-            harmony.PatchAll();
+            harmony.PatchAll(System.Reflection.Assembly.GetExecutingAssembly());
         }
 
         public override void DoSettingsWindowContents(Rect inRect)
@@ -25,6 +25,7 @@ namespace ImmersiveOpening
             settings.timeBetweenSentences = listing.SliderLabeled("IO_TimeBetweenSentences".Translate(settings.timeBetweenSentences), settings.timeBetweenSentences, 2f, 20f);
 
             listing.CheckboxLabeled("IO_Letterboxing".Translate(), ref settings.letterboxing);
+            listing.CheckboxLabeled("IO_PlayInQuicktests".Translate(), ref settings.playInQuicktests);
 
             listing.End();
             base.DoSettingsWindowContents(inRect);

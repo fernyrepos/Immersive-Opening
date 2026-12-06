@@ -2,6 +2,7 @@
 <LanguageData>
     <IO_TimeBetweenSentences>Time between sentences: {0}s</IO_TimeBetweenSentences>
     <IO_Letterboxing>Letterboxing</IO_Letterboxing>
+    <IO_PlayInQuicktests>Play opening in dev quicktests</IO_PlayInQuicktests>
     <IO_ClickToStart>Click to start.</IO_ClickToStart>
     <IO_ClickToBeginOpening>Click to start.</IO_ClickToBeginOpening>
 </LanguageData>

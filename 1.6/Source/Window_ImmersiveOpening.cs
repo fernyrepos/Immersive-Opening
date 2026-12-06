@@ -16,6 +16,30 @@ namespace ImmersiveOpening
     {
         public override Vector2 InitialSize => new Vector2(UI.screenWidth, UI.screenHeight);
         public override float Margin => 0f;
+
+        public override void ExtraOnGUI()
+        {
+            base.ExtraOnGUI();
+            var fullBlack = waitingToStart || waitingForClick;
+            if (fullBlack is false && ImmersiveOpeningMod.settings.letterboxing is false) return;
+            var overshoot = 200f;
+            var screenW = UI.screenWidth;
+            var screenH = UI.screenHeight;
+            var bar = fullBlack ? 0f : screenH * 0.15f;
+            var bottom = Mathf.Min(windowRect.yMax, screenH);
+            var right = Mathf.Min(windowRect.xMax, screenW);
+            var previous = GUI.color;
+            GUI.color = Color.black;
+            Widgets.DrawBoxSolid(new Rect(-overshoot, bottom - bar - 1f, screenW + overshoot * 2f, bar + overshoot), Color.black);
+            Widgets.DrawBoxSolid(new Rect(-overshoot, -overshoot, screenW + overshoot * 2f, bar + overshoot + Mathf.Max(0f, windowRect.yMin)), Color.black);
+            if (fullBlack)
+            {
+                Widgets.DrawBoxSolid(new Rect(right - 1f, -overshoot, overshoot, screenH + overshoot * 2f), Color.black);
+                Widgets.DrawBoxSolid(new Rect(-overshoot, -overshoot, overshoot + 1f + Mathf.Max(0f, windowRect.xMin), screenH + overshoot * 2f), Color.black);
+            }
+            GUI.color = previous;
+        }
+
         private List<string> sentences;
         private int currentSentenceIndex = -1;
         private float sentenceStartTime;
@@ -69,10 +93,7 @@ namespace ImmersiveOpening
 
             sentenceStartTime = Time.realtimeSinceStartup;
 
-            IntVec3 start = mapCenter + new IntVec3(Rand.Range(-30, 30), 0, Rand.Range(-30, 30));
-            start.ClampInsideMap(Find.CurrentMap);
-            IntVec3 end = mapCenter + new IntVec3(Rand.Range(-30, 30), 0, Rand.Range(-30, 30));
-            end.ClampInsideMap(Find.CurrentMap);
+            SurveillanceShiftCompat.PickKeyframes(Find.CurrentMap, mapCenter, out var start, out var end);
 
             var startPos = start.ToVector3Shifted();
             var endPos = end.ToVector3Shifted();
